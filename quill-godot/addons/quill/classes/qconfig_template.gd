@@ -32,15 +32,16 @@ func disconnect_event(event_name:String, event_call:Callable):
 	)
 
 ## connect [param event_call] to the event [param event_name].[br]
-## [i] [param event_call]: it's the same name as inside the event fragment.
+## [note] it's the same name as inside the event fragment.
 func connect_event(event_name:String, event_call:Callable, event_flag := 0):
-	if not has_signal(event_name):
+	var evcompleted = QuillGConfig.QUILL_QCONFIG_EVENT_TEMPLATE.format({"name":event_name})
+	if not has_signal(evcompleted):
 		QDEBUG.qlog("connect_event", QLV.error,
 			 "event not found! (event_name: %s)" % [event_name]
 		)
 		return
 	
-	connect(event_name, event_call, event_flag)
+	connect(evcompleted, event_call, event_flag)
 	QDEBUG.qlog("connect_event", QLV.ok, 
 		"event connected! (event_name: %s)" % [event_name]
 	)

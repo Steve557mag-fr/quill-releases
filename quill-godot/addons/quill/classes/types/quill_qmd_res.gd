@@ -25,9 +25,9 @@ func import(source:FileAccess) -> void:
 	
 	
 	# generate:
-	# |- trees
-	# |- entries
-	# |- events
+	# |- trees [done]
+	# |- entries [done]
+	# |- events [done]
 	var tid : String = "%d" % ResourceUID.create_id()
 	var curr_tree : QFragTree = QFragTree.new()
 	var generated_events = []
@@ -63,8 +63,8 @@ func import(source:FileAccess) -> void:
 	
 	trees[tid] = curr_tree
 	
-	# |- variables
-	# |- expressions
+	# |- variables [done]
+	# |- expressions [TODO]
 	var generated_vars = []
 	for var_id in document["variables"]:
 		var def_value = null
@@ -96,6 +96,16 @@ func import(source:FileAccess) -> void:
 		if not generated_vars.has(variable_line) : 
 			generated_vars.append(variable_line)
 	
+	# |- characters [TODO]
+	var generated_characters = []
+	for character_id in document["characters"]:
+		var character_data = document["characters"].get(character_id)
+		print(character_id, character_data)
+		generated_characters.append("\"{char_id}\":{content},".format({
+			"char_id" : character_id,
+			"content" : character_data
+		}))
+	
 	# generate qconfig
 	var qconfig_path = QuillGConfig.get_qconfig_path()
 	var qconfig_script = GDScript.new()
@@ -104,7 +114,7 @@ func import(source:FileAccess) -> void:
 		"vars" : "\n".join(generated_vars),
 		"expr": "",
 		"qmd": qmd_path,
-		"chr": ""
+		"chr": "\n".join(generated_characters)
 	})
 	
 	var errcode := ResourceSaver.save(qconfig_script, QuillGConfig.get_qconfig_path())

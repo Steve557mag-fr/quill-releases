@@ -28,7 +28,8 @@ func _toggle_dock(force_close:bool = false)->void:
 	QDEBUG.qlog("toggle_dock", QLV.debug, "opened!")
 
 func _reload_gconfig()->void:
-	pass
+	remove_autoload_singleton("Quill")
+	add_autoload_singleton("Quill", QUILL_CLASS_PATH)
 
 func _reload_dock()->void:
 	if _dock_editor :

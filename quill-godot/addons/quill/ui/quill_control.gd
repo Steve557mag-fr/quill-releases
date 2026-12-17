@@ -16,6 +16,7 @@ var QLEVELS := QuillGConfig.QDEBUG_LEVELS
 func update_lookup()->void:
 	events_text.text = ""
 	variables_text.text = ""
+	entries_text.text = ""
 	
 	Quill._get_qconfig()
 	if not Quill or Quill.current_qconfig == null:
@@ -40,8 +41,8 @@ func update_lookup()->void:
 			"def_value": Quill.current_qconfig.get_indexed(var_name)
 		})
 	
-	#for current_entry in Quill.current_qconfig.get_entries():
-	#	pass
+	for current_entry in Quill.current_qconfig.get_qmd_ref().entries:
+		entries_text.text += "{name}\n".format({"name": current_entry})
 
 func _enter_tree() -> void:
 	action.pressed.connect(update_lookup)

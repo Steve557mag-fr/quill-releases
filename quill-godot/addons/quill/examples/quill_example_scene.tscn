@@ -38,7 +38,7 @@ callstack_content = NodePath("CallStack/MarginContainer/VBoxContainer/Content")
 dialog = NodePath("Dialog")
 dialog_character_name = NodePath("Dialog/Label/Label")
 dialog_content = NodePath("Dialog/MarginContainer/Content")
-dialog_action = NodePath("NextNode")
+dialog_action = NodePath("Dialog/NextNode")
 choices = NodePath("Choices")
 choices_box_container = NodePath("Choices/VBoxContainer")
 
@@ -50,15 +50,8 @@ offset_right = 205.0
 offset_bottom = 49.0
 text = "LAUNCH ENTRY POINT"
 
-[node name="NextNode" type="Button" parent="ExampleUI" unique_id=1056552220]
-layout_mode = 0
-offset_left = 870.0
-offset_top = 461.0
-offset_right = 995.0
-offset_bottom = 492.0
-text = "| NEXT NODE |"
-
 [node name="Dialog" type="Control" parent="ExampleUI" unique_id=2048490520]
+visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -119,6 +112,17 @@ size_flags_horizontal = 17
 size_flags_vertical = 17
 bbcode_enabled = true
 text = "[wave]hello ! this is the future textbox[/wave]"
+
+[node name="NextNode" type="Button" parent="ExampleUI/Dialog" unique_id=1056552220]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -125.0
+offset_top = -35.0
+offset_bottom = -4.0
+grow_horizontal = 0
+text = "| NEXT NODE |"
 
 [node name="CallStack" type="Control" parent="ExampleUI" unique_id=1526414920]
 anchors_preset = 0
@@ -195,4 +199,4 @@ grow_vertical = 2
 alignment = 1
 
 [connection signal="pressed" from="ExampleUI/Action" to="ExampleUI" method="_play_entry_pressed"]
-[connection signal="pressed" from="ExampleUI/NextNode" to="ExampleUI" method="_play_next_node"]
+[connection signal="pressed" from="ExampleUI/Dialog/NextNode" to="ExampleUI" method="_play_next_node"]

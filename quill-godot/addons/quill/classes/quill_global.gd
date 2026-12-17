@@ -7,6 +7,7 @@ const LOAD_AT_READY := QuillGConfig.QUILL_LOAD_AT_READY
 const QCONFIG_PATH := "res://addons/quill/imported/qconfig.gd"
 var current_qconfig : QConfigTemplate = null
 var current_lang : String = "enGB"
+var random := RandomNumberGenerator.new()
 
 var _current_tree : QFragTree
 var _currrent_fragment : QFragment
@@ -25,6 +26,10 @@ signal interpretor_ended
 ##
 ## return if the reading was sucessful.
 func start_at_entry(entry_name : String)->bool:
+	if not current_qconfig:
+		QDEBUG.qlog("start_at_entry", QLV.error, "no qconfig <found|loaded> !")
+		return false
+	
 	var ref := current_qconfig.get_qmd_ref()
 	if ref == null:
 		QDEBUG.qlog("start_at_entry", QLV.error, "qmd not found! ref is null")
@@ -61,6 +66,7 @@ func next_frag(fragment_id:String = "", extra_data : Variant = {})->void:
 		var frag_class : QFragmentTypeClass = resolve_type(_currrent_fragment.type)
 		var predicted_fid := frag_class.fragment_exited(_currrent_fragment, extra_data)
 		
+		QDEBUG.qlog("next_frag", QLV.debug, "predicted is : %s" % [predicted_fid])
 		if predicted_fid.is_empty():
 			QDEBUG.qlog("next_frag", QLV.info, "no fragment ; this is the end")
 			_currrent_fragment = null
@@ -83,7 +89,42 @@ func next_frag(fragment_id:String = "", extra_data : Variant = {})->void:
 	QDEBUG.qlog("next_frag", QLV.debug, "fragement found ! (fid:%s)" % [_currrent_fragment])
 	var frag_class : QFragmentTypeClass = resolve_type(_currrent_fragment.type)
 	frag_class.fragment_entered(_currrent_fragment)
-	fragment_entered.emit(_currrent_fragment)
+
+## return a table with :
+##
+## [member name]  : name of the character
+## [member descr] : description of the character
+## [warning] [member stats] : statistics (not implemented) [/warning]
+func get_character(character_id:String) -> Variant:
+	if current_qconfig["characters"].has(character_id): 
+		return current_qconfig["characters"].get(character_id)
+	else : return null
+
+func process_text(source:String)->String:
+	var regex : RegEx = RegEx.create_from_string("@\\{(\\w+)\\}")
+	var matchs = regex.search_all(source)
+	QDEBUG.qlog("process_text", QLV.debug, "source is : ", source)
+	QDEBUG.qlog("process_text", QLV.debug, "count of refs : ", matchs.size())
+	
+	var f_source := source
+	var rmatch := regex.search(f_source)
+	var LIMIT_MAX_MATCH := 128
+	while rmatch and LIMIT_MAX_MATCH > 0:
+		QDEBUG.qlog("process_text", QLV.debug, "> ", rmatch.get_string(1))
+		var st := rmatch.get_start()
+		var ed := rmatch.get_end()
+		var var_name := QuillGConfig.QUILL_QCONFIG_VAR_TEMPLATE.format({
+			"name": rmatch.get_string(1)
+		})
+		
+		f_source = f_source.erase(st, ed-st)
+		f_source = f_source.insert(st, Quill.current_qconfig.get(var_name))
+		QDEBUG.qlog("process_text", QLV.debug, "f_source: ", f_source)
+		
+		rmatch = regex.search(f_source)
+		LIMIT_MAX_MATCH -= 1
+	
+	return f_source
 
 ### --- PRIVATE FUNC --- ###
 

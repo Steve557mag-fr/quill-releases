@@ -27,9 +27,10 @@ func generate_choices(fragment:QFragment):
 	
 	# generate current choices
 	for fragment_id in fragment.links:
+		var choice_display : String= fragment.data.global.link_params.get(fragment_id)
 		var new_choice = Button.new()
 		choices_box_container.add_child(new_choice)
-		new_choice.text = "> %s" % [fragment_id] # feel free to make something more fancier.
+		new_choice.text = "> %s" % [choice_display] # feel free to make something more fancier.
 		new_choice.pressed.connect(_on_choice_pressed.bind(fragment_id)) # <- here, we pass the fid.
 														 # with that fid, we can call next_frag(...)
 														 # However, an alternative exist 
@@ -40,20 +41,25 @@ func generate_choices(fragment:QFragment):
 
 func display_dialog(fragment:QFragment):
 	#A. process the content (write variables into plain text)
-	#var content : String = Quill.process_text(fragment.data.content)
-	var content : String = fragment.data[Quill.current_lang].content
+	var content : String = Quill.process_text(fragment.data[Quill.current_lang].content)
+	#var content : String = fragment.data[Quill.current_lang].content
 	
 	#B. get character's name
-	#var character = Quill.get_character(fragment.data.global.character)
+	var character = Quill.get_character(fragment.data.global.character)
 	
 	#C. set the ui
-	dialog_character_name.text = "><" #character.name
+	dialog_character_name.text = character.name
 	dialog_content.text = content
 	dialog.visible = true
 	dialog_action.visible = true
 	
 	debug.qlog("display_dialog", QuillGConfig.QDEBUG_LEVELS.debug, "done!")
 
+
+
+func _on_give_item(arg:String)->void:
+	callstack_content.text += "give_item : {item}\n".format({"item": arg})
+	pass
 
 func _on_choice_pressed(fid:String)->void:
 	choices.visible = false
@@ -89,3 +95,5 @@ func _fragment_entered(fragment:QFragment)->void:
 func _ready() -> void:
 	Quill.fragment_entered.connect(_fragment_entered)
 	Quill.interpretor_ended.connect(_interpretor_ended)
+	
+	Quill.current_qconfig.connect_event("give_item", _on_give_item)

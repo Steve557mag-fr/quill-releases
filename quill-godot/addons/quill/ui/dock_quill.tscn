@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ywhf3ib7v7h6" path="res://addons/quill/assets/icons/variable.png" id="5_phbw4"]
 [ext_resource type="Texture2D" uid="uid://cfre1gsgdajqr" path="res://addons/quill/assets/icon_fragment_types/entry.png" id="7_scpvr"]
 
-[node name="Control" type="Control" unique_id=532134704 node_paths=PackedStringArray("events_text", "variables_text", "action")]
+[node name="Control" type="Control" unique_id=532134704 node_paths=PackedStringArray("events_text", "variables_text", "entries_text", "action")]
 custom_minimum_size = Vector2(200, 400)
 layout_mode = 3
 anchors_preset = 0
@@ -17,6 +17,7 @@ offset_bottom = 434.0
 script = ExtResource("1_jqrc1")
 events_text = NodePath("Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/EventList/EventsText")
 variables_text = NodePath("Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/VariablesList/VariablesText")
+entries_text = NodePath("Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Entries/EntriesText")
 action = NodePath("Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Action")
 metadata/_custom_type_script = "uid://dwkk57xa7solt"
 

@@ -3,7 +3,7 @@ class_name QuillGConfig extends Node
 ##] VARIABLES
 #	- FEEL FREE TO MODIFY
 const ENABLE_QFRAG_DEBUG			:= true
-const QFRAG_DEBUG_LEVEL				:= QDEBUG_LEVELS.info
+const QFRAG_DEBUG_LEVEL				:= QFRAG_DEBUG.error
 
 const ENABLE_QUILL_ADDON_DEBUG		:= true
 const QUILL_ADDON_DEBUG_LEVEL		:= QDEBUG_LEVELS.info
@@ -42,9 +42,16 @@ const QUILL_IMPORTER_FRAGMENT_PATH_TYPES := {
 	"selector" = "res://addons/quill/classes/f_classes/selector_fclass.gd",
 }
 
+#const QUILL_IMPORTER_QCONFIG_FORCE_OVERWRITE	:= false
 const QUILL_IMPORTER_MAX_FRAG_IN_TREE			:= 64
-const QUILL_IMPORTER_QCONFIG_FORCE_OVERWRITE	:= false
 const QUILL_IMPORTER_OUTPATH := "res://addons/quill/imported"
+const QUILL_IMPORTER_CHARACTER_TEMPLATE := """"{id}":{
+	"name:"{name}",
+	"description":"{descr}",
+	"stats":{}
+}\n
+"""
+
 const QUILL_IMPORTER_QCONFIG_TEMPLATE := """
 ### RUNTIME QUILL CONFIGURATION (QCONFIG)
 #	- the template can be found in the GConfig
@@ -92,6 +99,7 @@ enum QFRAG_DEBUG {
 	all		= 1,
 	input	= 2,
 	output	= 4,
+	error	= 8,
 }
 
 static func create_debug(class_id:String = "", debug_level :int = 1, is_enabled:bool = true) -> QuillLogger:
