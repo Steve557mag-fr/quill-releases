@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://cn5aw5skvodab"]
+
+[ext_resource type="Script" uid="uid://dwkk57xa7solt" path="res://addons/quill/ui/quill_control.gd" id="1_jqrc1"]
+[ext_resource type="Texture2D" uid="uid://d1uat03o3wo0c" path="res://addons/quill/assets/icons/quill.png" id="2_0r5xm"]
+[ext_resource type="Texture2D" uid="uid://droga56w6k7eo" path="res://addons/quill/assets/icons/scan.png" id="3_004r5"]
+[ext_resource type="Texture2D" uid="uid://bh25xb2davu2l" path="res://addons/quill/assets/icon_fragment_types/event.png" id="4_phbw4"]
+[ext_resource type="Theme" uid="uid://dvv2ac8nrijn3" path="res://addons/quill/assets/theme_spacing.tres" id="4_ydmta"]
+[ext_resource type="Texture2D" uid="uid://ywhf3ib7v7h6" path="res://addons/quill/assets/icons/variable.png" id="5_phbw4"]
+[ext_resource type="Texture2D" uid="uid://cfre1gsgdajqr" path="res://addons/quill/assets/icon_fragment_types/entry.png" id="7_scpvr"]
+
+[node name="Control" type="Control" unique_id=532134704 node_paths=PackedStringArray("events_text", "variables_text", "action")]
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 251.0
+offset_bottom = 434.0
+script = ExtResource("1_jqrc1")
+events_text = NodePath("Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/EventList/EventsText")
+variables_text = NodePath("Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/VariablesList/VariablesText")
+action = NodePath("Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Action")
+metadata/_custom_type_script = "uid://dwkk57xa7solt"
+
+[node name="Panel" type="Panel" parent="." unique_id=673172098]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="VBoxContainer" parent="." unique_id=1188670393]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="Header" type="Control" parent="Control" unique_id=1582914974]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/Header" unique_id=7102161]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/Header/MarginContainer" unique_id=323136752]
+layout_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Control/Header/MarginContainer/HBoxContainer" unique_id=1857535132]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/Header/MarginContainer/HBoxContainer/AspectRatioContainer" unique_id=695547422]
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("2_0r5xm")
+
+[node name="Label" type="Label" parent="Control/Header/MarginContainer/HBoxContainer" unique_id=1590574981]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "QUILL"
+
+[node name="TabBar" type="TabContainer" parent="Control" unique_id=901146125]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+drag_to_rearrange_enabled = true
+tab_0/icon = ExtResource("3_004r5")
+
+[node name="Lookup" type="Control" parent="Control/TabBar" unique_id=675634291]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/TabBar/Lookup" unique_id=1162887997]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/TabBar/Lookup/ScrollContainer" unique_id=680228200]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("4_ydmta")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer" unique_id=1460616922]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Action" type="Button" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer" unique_id=582454018]
+layout_mode = 2
+text = "rescan"
+icon = ExtResource("3_004r5")
+
+[node name="HSeparator" type="HSeparator" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1968500673]
+layout_mode = 2
+
+[node name="Header" type="Control" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1339004145]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Header" unique_id=1220184857]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Header/HBoxContainer" unique_id=481459030]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Header/HBoxContainer/AspectRatioContainer" unique_id=1080846963]
+layout_mode = 2
+texture = ExtResource("4_phbw4")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Header/HBoxContainer" unique_id=689321883]
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "[color=black][bgcolor=white]EVENTS"
+vertical_alignment = 1
+
+[node name="EventList" type="Control" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1850613159]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/EventList" unique_id=1139237548]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EventsText" type="RichTextLabel" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/EventList" unique_id=375919701]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "+ event_name
++ event_name
++ event_name
++ event_name
++ event_name"
+
+[node name="Header2" type="Control" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer" unique_id=528223993]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Header2" unique_id=1394986127]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Header2/HBoxContainer" unique_id=364082525]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Header2/HBoxContainer/AspectRatioContainer" unique_id=1490442699]
+layout_mode = 2
+texture = ExtResource("5_phbw4")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Header2/HBoxContainer" unique_id=791569484]
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "[color=black][bgcolor=white]VARIABLES"
+vertical_alignment = 1
+
+[node name="VariablesList" type="Control" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1531298175]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/VariablesList" unique_id=228434977]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VariablesText" type="RichTextLabel" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/VariablesList" unique_id=1029693589]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "+ var_name : type = default
++ var_name : type = default
++ var_name : type = default"
+
+[node name="Header3" type="Control" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer" unique_id=2057808314]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Header3" unique_id=1410341471]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Header3/HBoxContainer" unique_id=167678397]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Header3/HBoxContainer/AspectRatioContainer" unique_id=1785740623]
+layout_mode = 2
+texture = ExtResource("7_scpvr")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Header3/HBoxContainer" unique_id=185347476]
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "[color=black][bgcolor=white]ENTRIES"
+vertical_alignment = 1
+
+[node name="Entries" type="Control" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1319098896]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Entries" unique_id=845041735]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EntriesText" type="RichTextLabel" parent="Control/TabBar/Lookup/ScrollContainer/MarginContainer/VBoxContainer/Entries" unique_id=815365376]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "+ var_name : type = default
++ var_name : type = default
++ var_name : type = default"

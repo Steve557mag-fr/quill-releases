@@ -1,0 +1,14 @@
+[remap]
+
+importer="quill.importer_qmd"
+type="Resource"
+uid="uid://dcjilcow2y1tt"
+path="res://.godot/imported/export.qmd-67d357e9a64a138a2d9b256b3ca7ade9.res"
+
+[deps]
+
+source_file="res://addons/quill/examples/export.qmd"
+dest_files=["res://.godot/imported/export.qmd-67d357e9a64a138a2d9b256b3ca7ade9.res"]
+
+[params]
+

@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://do6hqyh53qnh"]
+
+[ext_resource type="Script" uid="uid://b530n2rw8ef0a" path="res://addons/quill/examples/example_ui.gd" id="1_o6tph"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2aw1b"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_o6tph"]
+sky_material = SubResource("ProceduralSkyMaterial_2aw1b")
+
+[sub_resource type="Environment" id="Environment_c708c"]
+background_mode = 2
+sky = SubResource("Sky_o6tph")
+glow_enabled = true
+
+[node name="Node3D" type="Node3D" unique_id=947578822]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=199997507]
+environment = SubResource("Environment_c708c")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1502894427]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=663755801]
+
+[node name="ExampleUI" type="Control" parent="." unique_id=2071199386 node_paths=PackedStringArray("callstack_content", "dialog", "dialog_character_name", "dialog_content", "dialog_action", "choices", "choices_box_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o6tph")
+entry_name = "main"
+callstack_content = NodePath("CallStack/MarginContainer/VBoxContainer/Content")
+dialog = NodePath("Dialog")
+dialog_character_name = NodePath("Dialog/Label/Label")
+dialog_content = NodePath("Dialog/MarginContainer/Content")
+dialog_action = NodePath("NextNode")
+choices = NodePath("Choices")
+choices_box_container = NodePath("Choices/VBoxContainer")
+
+[node name="Action" type="Button" parent="ExampleUI" unique_id=2076705329]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 18.0
+offset_right = 205.0
+offset_bottom = 49.0
+text = "LAUNCH ENTRY POINT"
+
+[node name="NextNode" type="Button" parent="ExampleUI" unique_id=1056552220]
+layout_mode = 0
+offset_left = 870.0
+offset_top = 461.0
+offset_right = 995.0
+offset_bottom = 492.0
+text = "| NEXT NODE |"
+
+[node name="Dialog" type="Control" parent="ExampleUI" unique_id=2048490520]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 157.0
+offset_top = -152.0
+offset_right = -157.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Panel" type="Panel" parent="ExampleUI/Dialog" unique_id=1553060886]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Panel" parent="ExampleUI/Dialog" unique_id=680109622]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -42.0
+offset_right = -579.0
+offset_bottom = -133.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ExampleUI/Dialog/Label" unique_id=1307678653]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Character's Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="ExampleUI/Dialog" unique_id=467241318]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Content" type="RichTextLabel" parent="ExampleUI/Dialog/MarginContainer" unique_id=322555735]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+bbcode_enabled = true
+text = "[wave]hello ! this is the future textbox[/wave]"
+
+[node name="CallStack" type="Control" parent="ExampleUI" unique_id=1526414920]
+anchors_preset = 0
+offset_left = 25.0
+offset_top = 64.0
+offset_right = 204.0
+offset_bottom = 290.0
+
+[node name="Panel3" type="Panel" parent="ExampleUI/CallStack" unique_id=1532900009]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ExampleUI/CallStack" unique_id=310010655]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ExampleUI/CallStack/MarginContainer" unique_id=1324137537]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="Label" type="RichTextLabel" parent="ExampleUI/CallStack/MarginContainer/VBoxContainer" unique_id=2091087637]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+text = "EVENTS CALLED :"
+
+[node name="Content" type="RichTextLabel" parent="ExampleUI/CallStack/MarginContainer/VBoxContainer" unique_id=531094700]
+layout_mode = 2
+size_flags_vertical = 19
+text = "..."
+
+[node name="Choices" type="Control" parent="ExampleUI" unique_id=458038510]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -101.0
+offset_right = 130.0
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="ExampleUI/Choices" unique_id=1705779444]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ExampleUI/Choices" unique_id=180362222]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[connection signal="pressed" from="ExampleUI/Action" to="ExampleUI" method="_play_entry_pressed"]
+[connection signal="pressed" from="ExampleUI/NextNode" to="ExampleUI" method="_play_next_node"]
