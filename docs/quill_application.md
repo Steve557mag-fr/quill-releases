@@ -24,9 +24,9 @@ Bonne lecture !
 ### Glossaire de quill :
 | Nom | Description |
 |-----|-------------|
-|fragment|une action effectuer lors de la lecture une branche depuis une ancre (entry). Par exemple: un dialogue est séparer en plusieurs fragments. Un pour le NPC, dire "bonjour joueur!" et un autre pour laisser le joueur dire "bonjour John!".|
+|fragment|une action effectuée lors de la lecture une branche depuis une ancre (entry). Par exemple: un dialogue est séparé en plusieurs fragments. Un pour le NPC, dire "bonjour joueur!" et un autre pour laisser le joueur dire "bonjour John!".|
 |lien|Connexion entre deux ou plusieurs fragments. Chaque lien est unidirectionnel.|
-|branche|Un ensemble de framgents liés entre eux débutant la plupart du temps par un ancrage (un fragment entry). Permet de découper le poid dans la mémoire lors de la lecture en jeu.|
+|branche|Un ensemble de fragments liés entre eux, débutant la plupart du temps par un ancrage (un fragment entry). Permet de découper le poids dans la mémoire lors de la lecture en jeu.|
 |qmd/fichier qmd|le qmd (quill mapping/data) est le format de fichier utiliser pour interfacer avec l'intégration dans un moteur de jeu. Il emporte donc le strict nécessaire pour lire les branches.|
 |qsave|le qsave (quill save) est le format de fichier permettant de sauvegarder un projet réalisé sur quill.|
 |addon|le terme est utilisé pour tout fichier .lua placé dans le dossier ´/addons´. Ils permettent d'ajouter des features à l'application (voir addons)|
