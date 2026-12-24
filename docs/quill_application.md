@@ -1,14 +1,12 @@
 # quill : application documentation
 <ins></ins>
-## préambule
+
+## remarques
 > Cette documentation est produite en français en alpha et sera écrite en Anglais lors de la sortie de l'alpha.
 > Les informations peuvent changer entre les versions. Un numéro de version (correspondant à la version supportée) est trouvable dans le titre.
 > Si vous voulez contribuer, vous pouvez. Tant que cela n'implique pas l'utilisation de l'IA.
 
 Bonne lecture ! 
-<ins></ins>
-
-
 
 ## Introduction
 > quill est un projet de narrative design appliqué. Cela inclut donc un système de fichier (voir Standard QMD), une application et des intégrations dans les moteurs de jeux populaires : Godot, Unity, Roblox et Unreal. 
@@ -31,7 +29,7 @@ Bonne lecture !
 |qsave|le qsave (quill save) est le format de fichier permettant de sauvegarder un projet réalisé sur quill.|
 |addon|le terme est utilisé pour tout fichier .lua placé dans le dossier ´/addons´. Ils permettent d'ajouter des features à l'application (voir addons)|
 
-
+<ins></ins>
 
 ## Vue générale
 ![img_overview](https://github.com/Steve557mag-fr/quill-releases/blob/main/docs/assets/overview.png)
@@ -43,7 +41,18 @@ Bonne lecture !
 > - 'options' : toutes les options pour configurer les fiches personnages et gérer d'autres options (voir Options).
 
 ### workspace (au milieu)
-> C'est l'espace principal de travail. Il peut être changer pour d'autres
+> C'est l'espace principal de travail. Il est composée d'une vue nodal et d'une vue en liste (pas encore finie).
+> Il possède des contrôles qui permettent la création, la suppression, la modification et la recherche de fragments.
+> Il est possible de changer la langue du workspace avec ´SHIFT+L´. 
+
+#### vue nodale
+> Chaque fragment est représenté par un noeud rectangulaire. 
+
+|Nom|Contrôle|Description|
+|---|----|-----------|
+| Se Déplacer | MIDDLE_CLICK (HOLD) | permet de se déplacer dans l'espace nodal. |
+| Zoomer | SCROLL_MOUSE_WHEEL | permet d'agrandir ou rétrécir l'espace nodal. |
+| Lier | RIGHT_CLICK (DRAG) | permet de lier deux noeuds. Commencez à maintenir le clique sur le premier noeud et relâchez sur le deuxième. |
 
 
-
+<ins></ins>
